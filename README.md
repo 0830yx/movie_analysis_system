@@ -159,10 +159,10 @@ Spark 离线分析说明见 [`docs/Spark离线分析说明.md`](docs/Spark离线
 | 项目 | 信息 |
 |------|------|
 | GitHub | [@0830yx](https://github.com/0830yx) |
-| 课程 | 2026 大三下 · 电影数据分析系统大作业 |
+| 课程 | 2026电影数据分析系统 |
 
 ---
 
 ## License
 
-本项目为课程作业用途，数据来源于 [TMDB API](https://www.themoviedb.org/)，仅供学习与研究使用。
+本项目为个人用途，数据来源于 [TMDB API](https://www.themoviedb.org/)，仅供学习与研究使用。
