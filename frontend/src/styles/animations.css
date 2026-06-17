@@ -1,0 +1,242 @@
+/* High-impact motion: page load, stagger, scroll reveal, hover */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-enter: 0.7s;
+  --dur-reveal: 0.55s;
+  --dur-hover: 0.22s;
+}
+
+/* —— Route / page enter —— */
+.page-rise-enter-active {
+  transition: opacity 0.4s var(--ease-out-expo), transform 0.45s var(--ease-out-expo);
+}
+.page-rise-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+.page-rise-enter-from {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.page-rise-leave-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* Nav lands first */
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.nav-enter {
+  animation: nav-drop 0.55s var(--ease-out-expo) both;
+}
+
+/* Stagger children on first paint */
+@keyframes stagger-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-item {
+  animation: stagger-rise var(--dur-enter) var(--ease-out-expo) both;
+  animation-delay: var(--stagger-delay, 0ms);
+  pointer-events: auto;
+}
+
+/* 动画结束后保持可见（防止 fill-mode 异常时闪没） */
+.stagger-item.stagger-done {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.reveal:not(.is-visible) {
+  pointer-events: none;
+}
+
+.reveal.is-visible {
+  pointer-events: auto;
+}
+
+/* Scroll reveal (enhanced) */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out-expo),
+    transform var(--dur-reveal) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.96) translateY(16px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out-expo),
+    transform var(--dur-reveal) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* KPI tiles: count-up feel */
+.stat-tile {
+  transition:
+    transform var(--dur-hover) var(--ease-out-expo),
+    box-shadow var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
+}
+.stat-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-secondary);
+}
+.stat-tile .value {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-out-back);
+}
+.stat-tile:hover .value {
+  transform: scale(1.06);
+}
+
+/* Bento hover surprise */
+.bento-item {
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow var(--dur-hover) ease,
+    border-color var(--dur-hover) ease,
+    transform var(--dur-hover) var(--ease-out-expo);
+}
+.bento-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 40%, rgba(59, 130, 246, 0.08) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.55s var(--ease-out-expo);
+  pointer-events: none;
+}
+.bento-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-secondary);
+}
+.bento-item:hover::after {
+  transform: translateX(100%);
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: translateX(-120%);
+  transition: transform 0.5s var(--ease-out-expo);
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+}
+.btn-ghost:hover {
+  transform: translateY(-1px);
+}
+
+/* Section link arrow nudge */
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap var(--dur-hover) var(--ease-out-expo), color var(--dur-hover) ease;
+}
+.section-link:hover {
+  gap: 8px;
+}
+
+/* Chart cards on analytics */
+.chart-card-hover {
+  transition: box-shadow var(--dur-hover) ease, transform var(--dur-hover) var(--ease-out-expo);
+}
+.chart-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Loading skeleton pulse */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+.hero-skeleton {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* Chat message appear */
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.msg-animate {
+  animation: msg-in 0.4s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-rise-enter-active,
+  .page-rise-leave-active,
+  .nav-enter,
+  .stagger-item,
+  .stagger-done,
+  .reveal,
+  .reveal-scale,
+  .msg-animate {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal.is-visible {
+    opacity: 1 !important;
+  }
+  .stat-tile:hover,
+  .bento-item:hover,
+  .btn-primary:hover,
+  .btn-ghost:hover {
+    transform: none;
+  }
+}

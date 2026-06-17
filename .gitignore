@@ -1,0 +1,18 @@
+.env
+data/raw/
+data/processed/
+data/lake/
+data/db/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 本地 IDE / 编辑器配置
+.idea/
+
+# Claude 本地设置
+.claude/
+
+# Cursor 技能包（本地工具，不纳入版本库）
+.cursor/skills/
